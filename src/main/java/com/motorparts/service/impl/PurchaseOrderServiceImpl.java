@@ -106,6 +106,11 @@ public class PurchaseOrderServiceImpl extends ServiceImpl<PurchaseOrderMapper, P
         }
         order.setTotalAmount(totalAmount);
 
+        // 手动设置deleted、createTime、updateTime字段
+        order.setDeleted(0);
+        order.setCreateTime(LocalDateTime.now());
+        order.setUpdateTime(LocalDateTime.now());
+
         // 保存订单
         if (!save(order)) {
             return false;
@@ -125,6 +130,10 @@ public class PurchaseOrderServiceImpl extends ServiceImpl<PurchaseOrderMapper, P
                             .unitPrice(detailWithPart.getUnitPrice())
                             .remark(detailWithPart.getRemark())
                             .build();
+                    // 手动设置deleted、createTime、updateTime字段
+                    detail.setDeleted(0);
+                    detail.setCreateTime(LocalDateTime.now());
+                    detail.setUpdateTime(LocalDateTime.now());
                     orderDetailMapper.insert(detail);
                 }
             }
@@ -172,6 +181,10 @@ public class PurchaseOrderServiceImpl extends ServiceImpl<PurchaseOrderMapper, P
 
         // 4. 物理删除原订单主表数据，再重新插入
         baseMapper.physicalDeleteById(orderId);
+        // 手动设置deleted、createTime、updateTime字段
+        order.setDeleted(0);
+        order.setCreateTime(LocalDateTime.now());
+        order.setUpdateTime(LocalDateTime.now());
         baseMapper.insert(order);
 
         // 5. 插入新的订单明细数据
@@ -188,6 +201,10 @@ public class PurchaseOrderServiceImpl extends ServiceImpl<PurchaseOrderMapper, P
                             .unitPrice(detailWithPart.getUnitPrice())
                             .remark(detailWithPart.getRemark())
                             .build();
+                    // 手动设置deleted、createTime、updateTime字段
+                    detail.setDeleted(0);
+                    detail.setCreateTime(LocalDateTime.now());
+                    detail.setUpdateTime(LocalDateTime.now());
                     orderDetailMapper.insert(detail);
                 }
             }
